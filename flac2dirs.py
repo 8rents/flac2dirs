@@ -54,7 +54,7 @@ def load_config(args):
     xdg_config = os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config")
     yaml_paths = [
         pathlib.Path("flac2dirs.yml"),
-        pathlib.Path(xdg_config) / "flac2dir" / "config.yml",
+        pathlib.Path(xdg_config) / "flac2dirs" / "config.yml",
         pathlib.Path.home() / ".flac2dirs.yml"
     ]
 
@@ -65,8 +65,8 @@ def load_config(args):
                 with open(yp, "r", encoding="utf-8") as f:
                     data = yaml.safe_load(f)
                     if isinstance(data, dict):
-                        if "flac2dir" in data and isinstance(data["flac2dir"], dict):
-                            loaded_yaml = data["flac2dir"]
+                        if "flac2dirs" in data and isinstance(data["flac2dirs"], dict):
+                            loaded_yaml = data["flac2dirs"]
                         else:
                             loaded_yaml = data
                 break
@@ -157,7 +157,7 @@ def main():
     if config["output"]:
         output_dir = pathlib.Path(config["output"]).resolve()
     else:
-        output_dir = pathlib.Path.cwd() / "flac2dir"
+        output_dir = pathlib.Path.cwd() / "flac2dirs"
 
     if not input_dir.exists():
         sys.exit(f"Error: Input path '{input_dir}' does not exist.")
